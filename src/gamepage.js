@@ -304,6 +304,7 @@ ${headTags(game, settings)}
       <span class="opacity-40">·</span>
       <a href="/confidentialite.html" class="hover:text-gold transition">Confidentialité</a>
     </nav>
+    <p class="mt-5 text-cream/40 text-xs">Réalisé par <span class="text-cream/60 font-medium">AMUï studio</span></p>
   </footer>
 </body>
 </html>`;
