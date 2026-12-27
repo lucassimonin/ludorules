@@ -156,12 +156,10 @@
   .mat-btn .chip-ico { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; }
   .chip-ico { color: currentColor; }
   .band294 { border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
-  .hero-wm-layer { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
-    -webkit-mask-image: radial-gradient(115% 105% at 50% 38%, #000 30%, transparent 72%);
-            mask-image: radial-gradient(115% 105% at 50% 38%, #000 30%, transparent 72%); }
-  .hero-wm { position: absolute; font-family: Georgia, "Times New Roman", serif; line-height: 1; color: #f5f1e6; opacity: .11; }
-  .hero-wm.a { font-size: min(50vw, 500px); top: -24%; left: -10%; }
-  .hero-wm.b { font-size: min(34vw, 340px); bottom: -52%; right: -8%; color: #e23b45; opacity: .12; }
+  .hero-wm-layer { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+  .hero-wm { position: absolute; top: 50%; transform: translateY(-50%); height: auto; }
+  .hero-wm.a { left: -2%; width: min(34vw, 300px); color: #f5f1e6; opacity: .13; }
+  .hero-wm.b { right: -2%; width: min(30vw, 270px); color: #e23b45; opacity: .16; }
 </style>
 </head>
 <body class="felt-bg min-h-screen text-cream font-sans selection:bg-gold selection:text-felt-deep">
@@ -231,8 +229,8 @@
   <!-- ============ HERO ============ -->
   <section class="relative overflow-hidden max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-2 text-center animate-fade-up">
     <div class="hero-wm-layer" aria-hidden="true">
-      <span class="hero-wm a">&#9824;</span>
-      <span class="hero-wm b">&#9829;</span>
+      <svg class="hero-wm a" viewBox="0 0 100 100"><use href="#m-suits"/></svg>
+      <svg class="hero-wm b" viewBox="0 0 100 100"><use href="#m-dice"/></svg>
     </div>
     <h1 class="relative z-10 font-display text-5xl sm:text-7xl leading-[0.92] tracking-tight uppercase" data-i18n="hero.h1">
       Le bon jeu, <span class="text-gold">la bonne règle.</span>
