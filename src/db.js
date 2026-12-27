@@ -70,4 +70,22 @@ db.exec(`
   );
 `);
 
+// Migration ponctuelle & idempotente : l'humeur « soiree » a été fusionnée
+// dans « ambiance » (Fun). Ne touche que les jeux encore tagués soiree.
+try {
+  const rows = db.prepare("SELECT id, data FROM games WHERE data LIKE '%\"mood\":\"soiree\"%'").all();
+  if (rows.length) {
+    const upd = db.prepare("UPDATE games SET data = ?, updated_at = datetime('now') WHERE id = ?");
+    const tx = db.transaction(() => {
+      for (const r of rows) {
+        try {
+          const o = JSON.parse(r.data);
+          if (o.mood === 'soiree') { o.mood = 'ambiance'; upd.run(JSON.stringify(o), r.id); }
+        } catch (_) { /* ignore une ligne illisible */ }
+      }
+    });
+    tx();
+  }
+} catch (_) { /* table pas encore prête : rien à migrer */ }
+
 module.exports = { db, DB_PATH };

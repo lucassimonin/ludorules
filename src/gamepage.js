@@ -141,8 +141,11 @@ function chip(icon, text) {
 const TIME_FR = { court: '< 15 min', moyen: '15-30 min', long: '45 min +' };
 const MOOD_FR = {
   strategie: ['🧠', 'Stratégie'], ambiance: ['🎉', 'Fun'], enfants: ['🧸', 'Enfants'],
-  soiree: ['🌙', 'Soirée'], alcool: ['🍻', 'Apéro'], solitaire: ['🧘', 'Solo'],
+  soiree: ['🌙', 'Fun'], alcool: ['🍻', 'Apéro'], solitaire: ['🧘', 'Solo'],
 };
+// Icône maison par humeur (soiree fusionnée dans Fun).
+const MOOD_ICON = { strategie: 'mood-strat', ambiance: 'mood-fun', enfants: 'mood-kids', soiree: 'mood-fun', alcool: 'mood-drinks', solitaire: 'mood-solo' };
+function moodIco(v) { return `<svg width="15" height="15" style="display:inline-block;vertical-align:-2px" aria-hidden="true"><use href="#${MOOD_ICON[v] || 'mood-fun'}"/></svg>`; }
 const DECK_FR = { '32': '32 cartes', '52': '52 cartes', tarot: 'Tarot', autre: 'Autre / spécial' };
 const MATLBL_FR = { aucun: 'Sans matériel', gobelets: 'Gobelets', autre: 'Accessoires', cartes: 'Cartes', edite: 'Jeu édité' };
 
@@ -206,6 +209,11 @@ const MOTIF_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hid
 <symbol id="c-piece" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="7" r="2.6"/><path d="M9.5 10.2 C9.5 13 8 14 7.5 16 H16.5 C16 14 14.5 13 14.5 10.2"/><path d="M6.5 16 H17.5 L18.7 19.4 H5.3 Z"/></g></symbol>
 <symbol id="c-bubble" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 6 A2 2 0 0 1 6 4 H18 A2 2 0 0 1 20 6 V13 A2 2 0 0 1 18 15 H11 L7 18.4 V15 H6 A2 2 0 0 1 4 13 Z"/></g><g fill="currentColor"><circle cx="9" cy="9.5" r="1.1"/><circle cx="12" cy="9.5" r="1.1"/><circle cx="15" cy="9.5" r="1.1"/></g></symbol>
 <symbol id="c-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4.5" y="7.5" width="15" height="11.5" rx="1.5"/><path d="M4.5 11 H19.5"/><path d="M12 7.5 V19"/></g></symbol>
+<symbol id="mood-strat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="6" r="2.4"/><path d="M9.4 9.2C9.4 12 8 13 7.4 16H16.6C16 13 14.6 12 14.6 9.2"/><path d="M6.4 16H17.6L18.8 19.4H5.2Z"/></g></symbol>
+<symbol id="mood-fun" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.3l1.75 6.2 6.2 1.75-6.2 1.75L12 18.2l-1.75-6.2L4.05 10.25l6.2-1.75z"/><circle cx="19.2" cy="18.2" r="1.3" fill="currentColor"/><circle cx="4.9" cy="5.1" r="1" fill="currentColor"/></symbol>
+<symbol id="mood-kids" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3c3 0 5 2.4 5 5.5 0 3.6-3 6.5-5 6.5s-5-2.9-5-6.5C7 5.4 9 3 12 3Z"/><path d="M12 15v2.2"/><path d="M10.5 20.2c.6-1 2.4-1 3 0"/></g></symbol>
+<symbol id="mood-drinks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4.6 5.5h14.8L12 13z"/><path d="M12 13v5.4"/><path d="M8.4 18.4h7.2"/></g><circle cx="15" cy="8.6" r="1" fill="currentColor"/></symbol>
+<symbol id="mood-solo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.6 19a6.4 6.4 0 0 1 12.8 0"/></g></symbol>
 </svg>`;
 
 // Génère une FAQ à partir des données du jeu (répond aux vraies recherches Google
@@ -274,7 +282,7 @@ ${headTags(game, settings)}
         ${chip('👥', game.playersLabel || game.players)}
         ${chip('⏱️', TIME_FR[game.time] || game.time)}
         ${chip(mat.icon, mat.label)}
-        ${chip(mood[0], mood[1])}
+        ${chip(moodIco(game.mood), mood[1])}
       </div>
     </div>
 

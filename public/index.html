@@ -155,6 +155,9 @@
   .game-card h3 { text-shadow: 0 2px 12px rgba(0,0,0,.4); }
   .mat-btn .chip-ico { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; }
   .chip-ico { color: currentColor; }
+  .mood-ico { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; flex: none; }
+  .heart-ico { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; flex: none; }
+  .like-btn:hover { transform: scale(1.18); }
   .band294 { border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
   .hero-wm-layer { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
   .hero-wm { position: absolute; height: auto; }
@@ -196,6 +199,13 @@
     <symbol id="c-bubble" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 6 A2 2 0 0 1 6 4 H18 A2 2 0 0 1 20 6 V13 A2 2 0 0 1 18 15 H11 L7 18.4 V15 H6 A2 2 0 0 1 4 13 Z"/></g><g fill="currentColor"><circle cx="9" cy="9.5" r="1.1"/><circle cx="12" cy="9.5" r="1.1"/><circle cx="15" cy="9.5" r="1.1"/></g></symbol>
     <symbol id="c-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4.5" y="7.5" width="15" height="11.5" rx="1.5"/><path d="M4.5 11 H19.5"/><path d="M12 7.5 V19"/></g></symbol>
     <symbol id="c-all" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></g></symbol>
+    <symbol id="mood-strat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="6" r="2.4"/><path d="M9.4 9.2C9.4 12 8 13 7.4 16H16.6C16 13 14.6 12 14.6 9.2"/><path d="M6.4 16H17.6L18.8 19.4H5.2Z"/></g></symbol>
+    <symbol id="mood-fun" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.3l1.75 6.2 6.2 1.75-6.2 1.75L12 18.2l-1.75-6.2L4.05 10.25l6.2-1.75z"/><circle cx="19.2" cy="18.2" r="1.3" fill="currentColor"/><circle cx="4.9" cy="5.1" r="1" fill="currentColor"/></symbol>
+    <symbol id="mood-kids" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3c3 0 5 2.4 5 5.5 0 3.6-3 6.5-5 6.5s-5-2.9-5-6.5C7 5.4 9 3 12 3Z"/><path d="M12 15v2.2"/><path d="M10.5 20.2c.6-1 2.4-1 3 0"/></g></symbol>
+    <symbol id="mood-drinks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4.6 5.5h14.8L12 13z"/><path d="M12 13v5.4"/><path d="M8.4 18.4h7.2"/></g><circle cx="15" cy="8.6" r="1" fill="currentColor"/></symbol>
+    <symbol id="mood-solo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.6 19a6.4 6.4 0 0 1 12.8 0"/></g></symbol>
+    <symbol id="ico-heart-f" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.3S3.6 14.9 3.6 9.1C3.6 6.1 6 4.2 8.3 4.2c1.7 0 3 .9 3.7 2.1.7-1.2 2-2.1 3.7-2.1 2.3 0 4.7 1.9 4.7 4.9 0 5.8-8.4 11.2-8.4 11.2Z"/></symbol>
+    <symbol id="ico-heart-o" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20.3S3.6 14.9 3.6 9.1C3.6 6.1 6 4.2 8.3 4.2c1.7 0 3 .9 3.7 2.1.7-1.2 2-2.1 3.7-2.1 2.3 0 4.7 1.9 4.7 4.9 0 5.8-8.4 11.2-8.4 11.2Z"/></symbol>
   </svg>
 
   <!-- ============ HEADER ============ -->
@@ -268,7 +278,7 @@
               class="w-full bg-black/20 border border-white/10 rounded-xl pl-9 pr-4 py-2.5 text-sm placeholder-cream/40 focus:outline-none focus:border-gold/60 focus:ring-2 focus:ring-gold/20" />
           </div>
           <button id="favToggle" class="chip inline-flex items-center justify-center gap-2 text-sm px-3 py-2.5 rounded-xl bg-black/20 border border-white/10 hover:border-gold/40 shrink-0" title="Afficher mes favoris" data-i18n-title="fav.title">
-            <span class="text-base leading-none">❤️</span>
+            <svg class="heart-ico" style="color:#e23b45" aria-hidden="true"><use href="#ico-heart-f"/></svg>
             <span class="hidden sm:inline" data-i18n="fav">Favoris</span>
             <span id="favCount" class="text-[11px] font-bold bg-white/15 rounded-full px-1.5 py-0.5 leading-none">0</span>
           </button>
@@ -334,7 +344,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-12 mt-4 border-t border-white/10 text-center text-cream/50 text-sm">
     <p class="font-display text-cream/70 text-base mb-1">Ludorules</p>
-    <p data-i18n="footer.line">Fait avec ♥ pour les amoureux du jeu. Prends un paquet ou des dés, la partie peut commencer.</p>
+    <p data-i18n-html="footer.line">Fait avec <svg class="heart-ico" style="color:#e23b45" aria-hidden="true"><use href="#ico-heart-f"/></svg> pour les amoureux du jeu. Prends un paquet ou des dés, la partie peut commencer.</p>
     <nav class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-cream/60">
       <a href="/mentions-legales.html" id="footerLegal" class="hover:text-gold transition" data-i18n="foot.legal">Mentions légales</a>
       <span class="opacity-40">·</span>
@@ -403,12 +413,11 @@
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wide text-cream/60 mb-1.5" data-i18n="f.mood">Ambiance</label>
               <select name="mood" class="w-full bg-black/20 border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold/60">
-                <option value="strategie" data-i18n="mood.strategie">🧠 Stratégie</option>
-                <option value="ambiance" selected data-i18n="mood.ambiance">🎉 Fun</option>
-                <option value="enfants" data-i18n="mood.enfants">🧸 Enfants</option>
-                <option value="soiree" data-i18n="mood.soiree">🌙 Soirée</option>
-                <option value="alcool" data-i18n="mood.alcool">🍻 Apéro 18+</option>
-                <option value="solitaire" data-i18n="mood.solitaire">🧘 Solo</option>
+                <option value="strategie" data-i18n="mood.strategie">Stratégie</option>
+                <option value="ambiance" selected data-i18n="mood.ambiance">Fun</option>
+                <option value="alcool" data-i18n="mood.alcool">Apéro 18+</option>
+                <option value="solitaire" data-i18n="mood.solitaire">Solo</option>
+                <option value="enfants" data-i18n="mood.enfants">Enfants</option>
               </select>
             </div>
             <div>
@@ -537,11 +546,11 @@
       'filters': 'Filtres', 'reset.all': 'Tout réinitialiser', 'reset.short': 'Reset',
       'alcool.notice': "<strong>Catégorie Apéro — réservée aux +18 ans.</strong> Ces jeux se dégustent avec modération. L'abus d'alcool est dangereux pour la santé ; ne forcez jamais personne à boire — ils fonctionnent tout aussi bien avec des softs 🥤.",
       'empty.title': 'Aucun jeu ne correspond…', 'empty.sub': "Essaie d'assouplir tes filtres — ou laisse le hasard décider.", 'empty.btn': 'Tirer un jeu au hasard',
-      'footer.line': 'Fait avec ♥ pour les amoureux du jeu. Prends un paquet ou des dés, la partie peut commencer.',
+      'footer.line': 'Fait avec <svg class="heart-ico" style="color:#e23b45" aria-hidden="true"><use href="#ico-heart-f"/></svg> pour les amoureux du jeu. Prends un paquet ou des dés, la partie peut commencer.',
       'band.slogan': 'Toutes les règles.<br><span class="text-gold">zéro dispute.</span>',
       'results.count': '{n} jeu{x} trouvé{s}',
       'filter.players': 'Nombre de joueurs', 'filter.mood': 'Ambiance', 'filter.time': 'Durée',
-      'mood.strategie': '🧠 Stratégie', 'mood.ambiance': '🎉 Fun', 'mood.enfants': '🧸 Enfants', 'mood.soiree': '🌙 Soirée', 'mood.alcool': '🍻 Apéro 18+', 'mood.solitaire': '🧘 Solo',
+      'mood.strategie': 'Stratégie', 'mood.ambiance': 'Fun', 'mood.enfants': 'Enfants', 'mood.alcool': 'Apéro 18+', 'mood.solitaire': 'Solo',
       'moodlbl.strategie': 'Stratégie', 'moodlbl.ambiance': 'Fun', 'moodlbl.enfants': 'Enfants', 'moodlbl.soiree': 'Soirée', 'moodlbl.alcool': 'Apéro', 'moodlbl.solitaire': 'Solo',
       'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 joueurs', 'players.34': '3-4 joueurs', 'players.5': '5 et +',
@@ -587,11 +596,11 @@
       'filters': 'Filters', 'reset.all': 'Reset all', 'reset.short': 'Reset',
       'alcool.notice': '<strong>Apéro category — 18+ only.</strong> Enjoy these games responsibly. Alcohol abuse is dangerous for your health; never pressure anyone to drink — they work just as well with soft drinks 🥤.',
       'empty.title': 'No game matches…', 'empty.sub': 'Try loosening your filters — or let chance decide.', 'empty.btn': 'Pick a random game',
-      'footer.line': 'Made with ♥ for game lovers. Grab a deck or some dice — game on.',
+      'footer.line': 'Made with <svg class="heart-ico" style="color:#e23b45" aria-hidden="true"><use href="#ico-heart-f"/></svg> for game lovers. Grab a deck or some dice — game on.',
       'band.slogan': 'Every rule.<br><span class="text-gold">zero arguments.</span>',
       'results.count': '{n} game{s} found',
       'filter.players': 'Number of players', 'filter.mood': 'Mood', 'filter.time': 'Duration',
-      'mood.strategie': '🧠 Strategy', 'mood.ambiance': '🎉 Fun', 'mood.enfants': '🧸 Kids', 'mood.soiree': '🌙 Party', 'mood.alcool': '🍻 Drinks 18+', 'mood.solitaire': '🧘 Solo',
+      'mood.strategie': 'Strategy', 'mood.ambiance': 'Fun', 'mood.enfants': 'Kids', 'mood.alcool': 'Drinks 18+', 'mood.solitaire': 'Solo',
       'moodlbl.strategie': 'Strategy', 'moodlbl.ambiance': 'Fun', 'moodlbl.enfants': 'Kids', 'moodlbl.soiree': 'Party', 'moodlbl.alcool': 'Drinks', 'moodlbl.solitaire': 'Solo',
       'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 players', 'players.34': '3-4 players', 'players.5': '5 and +',
@@ -637,11 +646,11 @@
       'filters': 'Filtros', 'reset.all': 'Reiniciar todo', 'reset.short': 'Reiniciar',
       'alcool.notice': "<strong>Categoría Aperitivo — solo mayores de 18 años.</strong> Disfruta estos juegos con moderación. El abuso del alcohol es peligroso para la salud; nunca obligues a nadie a beber — funcionan igual de bien con refrescos 🥤.",
       'empty.title': 'Ningún juego coincide…', 'empty.sub': 'Prueba a relajar tus filtros — o deja que el azar decida.', 'empty.btn': 'Elegir un juego al azar',
-      'footer.line': 'Hecho con ♥ para los amantes del juego. Coge una baraja o unos dados, la partida puede empezar.',
+      'footer.line': 'Hecho con <svg class="heart-ico" style="color:#e23b45" aria-hidden="true"><use href="#ico-heart-f"/></svg> para los amantes del juego. Coge una baraja o unos dados, la partida puede empezar.',
       'band.slogan': 'Todas las reglas.<br><span class="text-gold">cero discusiones.</span>',
       'results.count': '{n} juego{x} encontrado{s}',
       'filter.players': 'Número de jugadores', 'filter.mood': 'Ambiente', 'filter.time': 'Duración',
-      'mood.strategie': '🧠 Estrategia', 'mood.ambiance': '🎉 Diversión', 'mood.enfants': '🧸 Niños', 'mood.soiree': '🌙 Fiesta', 'mood.alcool': '🍻 Aperitivo 18+', 'mood.solitaire': '🧘 Solo',
+      'mood.strategie': 'Estrategia', 'mood.ambiance': 'Diversión', 'mood.enfants': 'Niños', 'mood.alcool': 'Aperitivo 18+', 'mood.solitaire': 'Solo',
       'moodlbl.strategie': 'Estrategia', 'moodlbl.ambiance': 'Diversión', 'moodlbl.enfants': 'Niños', 'moodlbl.soiree': 'Fiesta', 'moodlbl.alcool': 'Aperitivo', 'moodlbl.solitaire': 'Solo',
       'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 jugadores', 'players.34': '3-4 jugadores', 'players.5': '5 y más',
@@ -748,11 +757,15 @@
      ========================================================== */
   const FILTERS = {
     players: { icon: 'users', options: [ { value: '1' }, { value: '2' }, { value: '3-4' }, { value: '5+' } ] },
-    mood:    { icon: 'party-popper', options: [ { value: 'strategie' }, { value: 'ambiance' }, { value: 'enfants' }, { value: 'soiree' }, { value: 'alcool' }, { value: 'solitaire' } ] },
+    mood:    { icon: 'party-popper', options: [ { value: 'strategie' }, { value: 'ambiance' }, { value: 'alcool' }, { value: 'solitaire' }, { value: 'enfants' } ] },
     time:    { icon: 'clock', options: [ { value: 'court' }, { value: 'moyen' }, { value: 'long' } ] },
   };
 
-  const MOOD_EMOJI = { strategie: '🧠', ambiance: '🎉', enfants: '🧸', soiree: '🌙', alcool: '🍻', solitaire: '🧘' };
+  const MOOD_ICON = { strategie: 'mood-strat', ambiance: 'mood-fun', enfants: 'mood-kids', alcool: 'mood-drinks', solitaire: 'mood-solo' };
+  function moodIco(v) { return `<svg class="mood-ico" aria-hidden="true"><use href="#${MOOD_ICON[v] || 'mood-fun'}"/></svg>`; }
+  function heartSvg(liked) { return liked
+    ? '<svg class="heart-ico" style="color:#e23b45" aria-hidden="true"><use href="#ico-heart-f"/></svg>'
+    : '<svg class="heart-ico" aria-hidden="true"><use href="#ico-heart-o"/></svg>'; }
   function timeLabel(v) { return t('time.' + v) || v; }
   function moodLabel(v) { return t('moodlbl.' + v) || v; }
   function deckLabel(v) { return I18N[lang]['deck.' + v] || v; }
@@ -922,10 +935,14 @@
         btn.className = `chip text-xs px-2.5 py-1.5 rounded-lg border ${active
           ? 'bg-gold text-felt-deep border-gold font-semibold'
           : 'bg-black/20 border-white/10 text-cream/80 hover:border-gold/40 hover:bg-white/5'}`;
-        btn.textContent =
-          key === 'mood'    ? t('mood.' + opt.value) :
-          key === 'players' ? t('fplayers.' + opt.value) :
-          key === 'time'    ? t('time.' + opt.value) : opt.value;
+        if (key === 'mood') {
+          btn.classList.add('inline-flex', 'items-center', 'gap-1');
+          btn.innerHTML = `${moodIco(opt.value)}<span>${moodLabel(opt.value)}</span>`;
+        } else {
+          btn.textContent =
+            key === 'players' ? t('fplayers.' + opt.value) :
+            key === 'time'    ? t('time.' + opt.value) : opt.value;
+        }
         btn.onclick = () => {
           state[key] = state[key] === opt.value ? null : opt.value;
           render();
@@ -949,12 +966,12 @@
       <span class="gc-scrim"></span>
       <svg class="gc-motif"><use href="#${motifId(gRaw)}"/></svg>
       <div class="flex items-start justify-between gap-2">
-        <span class="text-[10px] font-semibold uppercase tracking-wide px-2 py-1 rounded-full bg-white/20 text-white">
-          ${MOOD_EMOJI[g.mood]} ${moodLabel(g.mood)}
+        <span class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide px-2 py-1 rounded-full bg-white/20 text-white">
+          ${moodIco(g.mood)} ${moodLabel(g.mood)}
         </span>
         <div class="flex items-center gap-2">
           ${g.alcool ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/35 text-amber-200 border border-amber-200/40">18+</span>' : ''}
-          <span data-like="${gRaw.id}" role="button" aria-label="Favori" title="Ajouter aux favoris" class="like-btn text-lg leading-none cursor-pointer hover:scale-125 transition select-none">${likes.has(gRaw.id) ? '❤️' : '🤍'}</span>
+          <span data-like="${gRaw.id}" role="button" aria-label="Favori" title="Ajouter aux favoris" class="like-btn leading-none cursor-pointer transition select-none">${heartSvg(likes.has(gRaw.id))}</span>
         </div>
       </div>
       <div class="mt-auto pt-10">
@@ -1046,7 +1063,7 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
         <button id="modalLike" class="absolute top-4 right-16 h-9 px-3 rounded-full bg-black/30 hover:bg-black/50 flex items-center gap-1.5 text-sm transition-colors">
-          <span class="text-base leading-none">${likes.has(gRaw.id) ? '❤️' : '🤍'}</span>
+          ${heartSvg(likes.has(gRaw.id))}
           <span class="hidden sm:inline">${likes.has(gRaw.id) ? t('modal.liked') : t('modal.like')}</span>
         </button>
         <svg class="w-16 h-16 mb-3 text-white/90" style="overflow:visible"><use href="#${motifId(gRaw)}"/></svg>
@@ -1056,7 +1073,7 @@
           <span class="inline-flex items-center gap-1 text-xs bg-black/25 px-2.5 py-1.5 rounded-lg"><i data-lucide="users" class="w-3.5 h-3.5"></i> ${g.playersLabel}</span>
           <span class="inline-flex items-center gap-1 text-xs bg-black/25 px-2.5 py-1.5 rounded-lg"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${timeLabel(g.time)}</span>
           <span class="inline-flex items-center gap-1 text-xs bg-black/25 px-2.5 py-1.5 rounded-lg"><i data-lucide="${mat.icon}" class="w-3.5 h-3.5"></i> ${mat.label}</span>
-          <span class="inline-flex items-center gap-1 text-xs bg-black/25 px-2.5 py-1.5 rounded-lg">${MOOD_EMOJI[g.mood]} ${moodLabel(g.mood)}</span>
+          <span class="inline-flex items-center gap-1 text-xs bg-black/25 px-2.5 py-1.5 rounded-lg">${moodIco(g.mood)} ${moodLabel(g.mood)}</span>
         </div>
         ${g.alcool ? `
         <div class="mt-4 flex items-start gap-2 bg-amber-500/15 border border-amber-400/40 rounded-xl px-3 py-2.5 text-[13px] text-amber-100 leading-snug">
@@ -1132,7 +1149,7 @@
     modalLikeBtn.onclick = () => {
       toggleLike(gRaw.id);
       const liked = likes.has(gRaw.id);
-      modalLikeBtn.innerHTML = `<span class="text-base leading-none">${liked ? '❤️' : '🤍'}</span><span class="hidden sm:inline">${liked ? t('modal.liked') : t('modal.like')}</span>`;
+      modalLikeBtn.innerHTML = `${heartSvg(liked)}<span class="hidden sm:inline">${liked ? t('modal.liked') : t('modal.like')}</span>`;
     };
     content.scrollTop = 0;
   }
@@ -1210,11 +1227,25 @@
     };
   });
 
+  let filterOpenScrollY = 0, filterOpenAt = 0;
   document.getElementById('toggleFilters').onclick = () => {
     const adv = document.getElementById('advancedFilters');
     const nowHidden = adv.classList.toggle('hidden');
     document.getElementById('filterChevron').style.transform = nowHidden ? '' : 'rotate(180deg)';
+    if (!nowHidden) { filterOpenScrollY = window.scrollY; filterOpenAt = Date.now(); }
   };
+  // Mobile : le panneau de filtres se referme dès qu'on scrolle (petit délai de
+  // grâce pour que le décalage de mise en page à l'ouverture ne le referme pas).
+  window.addEventListener('scroll', () => {
+    if (window.innerWidth >= 640) return;
+    const adv = document.getElementById('advancedFilters');
+    if (!adv || adv.classList.contains('hidden')) return;
+    if (Date.now() - filterOpenAt < 350) return;
+    if (Math.abs(window.scrollY - filterOpenScrollY) > 24) {
+      adv.classList.add('hidden');
+      document.getElementById('filterChevron').style.transform = '';
+    }
+  }, { passive: true });
 
   document.getElementById('favToggle').onclick = () => {
     state.likedOnly = !state.likedOnly;

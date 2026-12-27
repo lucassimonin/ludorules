@@ -8,7 +8,7 @@ const STRING_FIELDS = [
   'deck', 'type', 'gear', 'dice', 'tagline', 'material', 'objective', 'tips',
 ];
 
-const MOODS = ['strategie', 'ambiance', 'enfants', 'soiree', 'alcool', 'solitaire'];
+const MOODS = ['strategie', 'ambiance', 'enfants', 'alcool', 'solitaire'];
 const TIMES = ['court', 'moyen', 'long'];
 
 function slugify(str) {
