@@ -158,6 +158,10 @@
   .mood-ico { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; flex: none; }
   .heart-ico { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; flex: none; }
   .like-btn:hover { transform: scale(1.18); }
+  .ludo-range { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,.14); outline: none; cursor: pointer; }
+  .ludo-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #f4c145; border: 2px solid #0a3d26; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; }
+  .ludo-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #f4c145; border: 2px solid #0a3d26; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer; }
+  .ludo-range::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.14); }
   .band294 { border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
   .hero-wm-layer { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
   .hero-wm { position: absolute; height: auto; }
@@ -552,7 +556,7 @@
       'filter.players': 'Nombre de joueurs', 'filter.mood': 'Ambiance', 'filter.time': 'Durée',
       'mood.strategie': 'Stratégie', 'mood.ambiance': 'Fun', 'mood.enfants': 'Enfants', 'mood.alcool': 'Apéro 18+', 'mood.solitaire': 'Solo',
       'moodlbl.strategie': 'Stratégie', 'moodlbl.ambiance': 'Fun', 'moodlbl.enfants': 'Enfants', 'moodlbl.soiree': 'Soirée', 'moodlbl.alcool': 'Apéro', 'moodlbl.solitaire': 'Solo',
-      'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
+      'time.all': 'Toutes', 'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 joueurs', 'players.34': '3-4 joueurs', 'players.5': '5 et +',
       'fplayers.1': 'Solo', 'fplayers.2': '2 joueurs', 'fplayers.3-4': '3-4', 'fplayers.5+': '5 et +',
       'deck.32': '32 cartes', 'deck.52': '52 cartes', 'deck.tarot': 'Tarot', 'deck.autre': 'Autre / spécial',
@@ -602,7 +606,7 @@
       'filter.players': 'Number of players', 'filter.mood': 'Mood', 'filter.time': 'Duration',
       'mood.strategie': 'Strategy', 'mood.ambiance': 'Fun', 'mood.enfants': 'Kids', 'mood.alcool': 'Drinks 18+', 'mood.solitaire': 'Solo',
       'moodlbl.strategie': 'Strategy', 'moodlbl.ambiance': 'Fun', 'moodlbl.enfants': 'Kids', 'moodlbl.soiree': 'Party', 'moodlbl.alcool': 'Drinks', 'moodlbl.solitaire': 'Solo',
-      'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
+      'time.all': 'Any', 'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 players', 'players.34': '3-4 players', 'players.5': '5 and +',
       'fplayers.1': 'Solo', 'fplayers.2': '2 players', 'fplayers.3-4': '3-4', 'fplayers.5+': '5 and +',
       'deck.32': '32-card deck', 'deck.52': '52-card deck', 'deck.tarot': 'Tarot', 'deck.autre': 'Other / special',
@@ -652,7 +656,7 @@
       'filter.players': 'Número de jugadores', 'filter.mood': 'Ambiente', 'filter.time': 'Duración',
       'mood.strategie': 'Estrategia', 'mood.ambiance': 'Diversión', 'mood.enfants': 'Niños', 'mood.alcool': 'Aperitivo 18+', 'mood.solitaire': 'Solo',
       'moodlbl.strategie': 'Estrategia', 'moodlbl.ambiance': 'Diversión', 'moodlbl.enfants': 'Niños', 'moodlbl.soiree': 'Fiesta', 'moodlbl.alcool': 'Aperitivo', 'moodlbl.solitaire': 'Solo',
-      'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
+      'time.all': 'Todas', 'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 jugadores', 'players.34': '3-4 jugadores', 'players.5': '5 y más',
       'fplayers.1': 'Solo', 'fplayers.2': '2 jugadores', 'fplayers.3-4': '3-4', 'fplayers.5+': '5 y más',
       'deck.32': '32 cartas', 'deck.52': '52 cartas', 'deck.tarot': 'Tarot', 'deck.autre': 'Otro / especial',
@@ -917,11 +921,36 @@
   /* ==========================================================
      RENDU DES FILTRES
      ========================================================== */
+  const TIME_STEPS = [null, 'court', 'moyen', 'long'];
+  function renderTimeSlider(container, group) {
+    const idx = Math.max(0, TIME_STEPS.indexOf(state.time || null));
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `
+      <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-cream/60 mb-2">
+        <i data-lucide="${group.icon}" class="w-3.5 h-3.5"></i> ${t('filter.time')}
+        <span data-time-label class="ml-auto normal-case font-normal text-gold">${idx === 0 ? t('time.all') : t('time.' + TIME_STEPS[idx])}</span>
+      </div>
+      <input type="range" min="0" max="3" step="1" value="${idx}" data-time-range class="ludo-range w-full" aria-label="${t('filter.time')}">
+      <div class="flex justify-between text-[10px] text-cream/45 mt-1 px-0.5">
+        <span>${t('time.all')}</span><span>&lt; 15</span><span>15-30</span><span>45+</span>
+      </div>`;
+    const range = wrap.querySelector('[data-time-range]');
+    const lbl = wrap.querySelector('[data-time-label]');
+    range.addEventListener('input', () => {
+      const i = +range.value;
+      state.time = TIME_STEPS[i];
+      lbl.textContent = i === 0 ? t('time.all') : t('time.' + TIME_STEPS[i]);
+      renderGrid();
+    });
+    container.appendChild(wrap);
+  }
+
   function renderFilters() {
     const container = document.getElementById('filterGroups');
     container.innerHTML = '';
     Object.entries(FILTERS).forEach(([key, group]) => {
       if (key === 'deck' && ['des', 'aucun', 'edite'].includes(state.material)) return; // paquet non pertinent
+      if (key === 'time') { renderTimeSlider(container, group); return; }
       const wrap = document.createElement('div');
       wrap.innerHTML = `
         <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-cream/60 mb-2">
@@ -994,6 +1023,10 @@
 
   function render() {
     renderFilters();
+    renderGrid();
+  }
+
+  function renderGrid() {
     // les favoris remontent en tête de grille (tri stable)
     const list = getFiltered().sort((a, b) => (likes.has(b.id) - likes.has(a.id)));
     modalNavIds = list.map(g => g.id);
