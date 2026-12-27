@@ -157,9 +157,10 @@
   .chip-ico { color: currentColor; }
   .band294 { border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); }
   .hero-wm-layer { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-  .hero-wm { position: absolute; top: 50%; transform: translateY(-50%); height: auto; }
-  .hero-wm.a { left: -2%; width: min(34vw, 300px); color: #f5f1e6; opacity: .13; }
-  .hero-wm.b { right: -2%; width: min(30vw, 270px); color: #e23b45; opacity: .16; }
+  .hero-wm { position: absolute; height: auto; }
+  .hero-wm.suits { left: -3%; bottom: 2%; width: min(33vw, 295px); color: #f5f1e6; opacity: .13; transform: rotate(-7deg); }
+  .hero-wm.die1 { right: -1%; top: 3%; width: min(26vw, 235px); color: #e23b45; opacity: .16; transform: rotate(-9deg); }
+  .hero-wm.die2 { right: 14%; top: 30%; width: min(17vw, 150px); color: #e23b45; opacity: .11; transform: rotate(13deg); }
 </style>
 </head>
 <body class="felt-bg min-h-screen text-cream font-sans selection:bg-gold selection:text-felt-deep">
@@ -229,8 +230,9 @@
   <!-- ============ HERO ============ -->
   <section class="relative overflow-hidden max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-2 text-center animate-fade-up">
     <div class="hero-wm-layer" aria-hidden="true">
-      <svg class="hero-wm a" viewBox="0 0 100 100"><use href="#m-suits"/></svg>
-      <svg class="hero-wm b" viewBox="0 0 100 100"><use href="#m-dice"/></svg>
+      <svg class="hero-wm suits" viewBox="0 0 100 100"><use href="#m-suits"/></svg>
+      <svg class="hero-wm die1" viewBox="0 0 100 100"><use href="#m-dice"/></svg>
+      <svg class="hero-wm die2" viewBox="0 0 100 100"><use href="#m-dice"/></svg>
     </div>
     <h1 class="relative z-10 font-display text-5xl sm:text-7xl leading-[0.92] tracking-tight uppercase" data-i18n="hero.h1">
       Le bon jeu, <span class="text-gold">la bonne règle.</span>
