@@ -104,17 +104,30 @@ function headTags(game, settings) {
 <script>
   tailwind.config = { theme: { extend: {
     colors: { felt:{DEFAULT:'#0f5132',deep:'#0a3d26',light:'#14663f'}, cream:'#f5f1e6', heart:'#e23b45', gold:'#f4c145' },
-    fontFamily: { display:['"Playfair Display"','Georgia','serif'], sans:['"Inter"','system-ui','sans-serif'] },
+    fontFamily: { display:['"Anton"','Impact','sans-serif'], sans:['"Space Grotesk"','system-ui','sans-serif'] },
   } } };
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{color-scheme:dark}
   html{scroll-behavior:smooth}
   body{-webkit-font-smoothing:antialiased}
-  .felt-bg{background:radial-gradient(1200px 600px at 20% -10%, rgba(244,193,69,.10), transparent 60%),radial-gradient(1000px 500px at 100% 0%, rgba(226,59,69,.10), transparent 55%),linear-gradient(160deg,#0a3d26,#0f5132 55%,#0a3d26)}
+  .font-display{letter-spacing:.01em}
+  .felt-bg{background:radial-gradient(1100px 560px at 15% -12%, rgba(244,193,69,.08), transparent 60%),radial-gradient(900px 480px at 100% 0%, rgba(226,59,69,.07), transparent 55%),#0a3d26}
+  .felt-bg::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   .glass{background:rgba(255,255,255,.06);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.09)}
+  .logo-mark{width:28px;height:28px;overflow:visible;flex:none}
+  .logo-mark g{transform-box:fill-box;transform-origin:50% 72%;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .logo-mark .ca{transform:rotate(-10deg)} .logo-mark .cb{transform:rotate(10deg)}
+  .group:hover .logo-mark .ca{transform:rotate(-22deg) translateY(-2px)}
+  .group:hover .logo-mark .cb{transform:rotate(22deg) translateY(-2px)}
+  .gp-hero{position:relative;overflow:hidden;color:#fff;border:1px solid rgba(0,0,0,.18)}
+  .gp-hero .gc-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.42));z-index:0}
+  .gp-hero .gc-motif{position:absolute;right:-14px;bottom:-26px;width:190px;height:190px;color:#fff;opacity:.2;z-index:0;overflow:visible}
+  .gp-hero>*{position:relative;z-index:1}
+  .gp-hero h1{text-shadow:0 2px 14px rgba(0,0,0,.34)}
 </style>`;
 }
 
@@ -146,6 +159,54 @@ function matShort(g) {
   }
   return { icon: '🃏', label: DECK_FR[g.deck] || MATLBL_FR.cartes };
 }
+
+// Motif maison (illustration dessinée) : signature par jeu si connue, sinon par matériel.
+const MOTIF_BY_ID = {
+  'president': 'm-crown', 'belote': 'm-suits', 'coinche': 'm-suits', 'manille': 'm-suits',
+  'barbu': 'm-suits', 'dame-de-pique': 'm-suits', 'tarot': 'm-cards',
+  'skyjo': 'm-grid', 'mille-bornes': 'm-car', 'monopoly': 'c-box', 'cluedo': 'm-search',
+  'echecs': 'm-pawn', 'dames': 'm-discs', 'rummikub': 'm-tiles', 'scrabble': 'm-letter',
+  'backgammon': 'm-tri', 'jeu-de-l-oie': 'm-spiral', 'jungle-speed': 'm-burst',
+  'dobble': 'm-spots', 'mikado': 'm-sticks',
+};
+function motifId(g) {
+  if (MOTIF_BY_ID[g.id]) return MOTIF_BY_ID[g.id];
+  if (g.type === 'des') return 'm-dice';
+  if (g.type === 'edite') return 'c-box';
+  if (g.type === 'aucun') return 'c-bubble';
+  if (g.type === 'autre') {
+    const gear = g.gear || '';
+    if (gear.startsWith('🗣️')) return 'c-bubble';
+    if (gear.startsWith('🥤')) return 'c-cup';
+    return 'c-piece';
+  }
+  return 'm-cards';
+}
+
+// Bibliothèque d'illustrations maison (mêmes dessins que l'accueil).
+const MOTIF_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="m-cards" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="18" y="32" width="34" height="48" rx="5" transform="rotate(-13 35 56)"/><rect x="46" y="28" width="34" height="48" rx="5" transform="rotate(11 63 52)"/><path d="M63 44c-2.4-3.8-8-1.6-6.4 2.4 .8 2 6.4 6.4 6.4 6.4s5.6-4.4 6.4-6.4c1.6-4-4-6.2-6.4-2.4z" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="m-dice" viewBox="0 0 100 100"><rect x="24" y="24" width="52" height="52" rx="12" fill="none" stroke="currentColor" stroke-width="3.2"/><g fill="currentColor"><circle cx="37" cy="37" r="4"/><circle cx="63" cy="37" r="4"/><circle cx="50" cy="50" r="4"/><circle cx="37" cy="63" r="4"/><circle cx="63" cy="63" r="4"/></g></symbol>
+<symbol id="m-suits" viewBox="0 0 100 100"><path d="M46 24C46 24 24 42 24 55C24 63 31 67 37 64C38 69 36 73 32 76L60 76C56 73 54 69 55 64C61 67 68 63 68 55C68 42 46 24 46 24Z" fill="currentColor"/><path d="M76 46c-3-4.5-9.5-2-7.6 2.8 1 2.4 7.6 7.4 7.6 7.4s6.6-5 7.6-7.4c1.9-4.8-4.6-7.3-7.6-2.8z" fill="currentColor" opacity=".65"/></symbol>
+<symbol id="m-crown" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M22 64 L18 32 L36 48 L50 26 L64 48 L82 32 L78 64 Z"/><path d="M22 64 H78"/></g><g fill="currentColor"><circle cx="18" cy="32" r="3.4"/><circle cx="50" cy="26" r="3.4"/><circle cx="82" cy="32" r="3.4"/></g></symbol>
+<symbol id="m-grid" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="28" y="26" width="18" height="22" rx="3.5"/><rect x="54" y="26" width="18" height="22" rx="3.5"/><rect x="28" y="52" width="18" height="22" rx="3.5"/><rect x="54" y="52" width="18" height="22" rx="3.5"/></g></symbol>
+<symbol id="m-car" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M18 56 L25 42C27 38 30 36 35 36H61C66 36 69 38 71 42L79 56"/><path d="M13 56H87V65C87 67 85 69 83 69H17C15 69 13 67 13 65Z"/><path d="M35 42H61"/></g><g fill="none" stroke="currentColor" stroke-width="3.2"><circle cx="32" cy="69" r="7"/><circle cx="68" cy="69" r="7"/></g></symbol>
+<symbol id="m-hat" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M36 28H64V60H36Z"/><path d="M22 60H78"/><path d="M36 52H64"/></g></symbol>
+<symbol id="m-search" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="44" cy="44" r="19"/><path d="M58 58 L76 76"/></g></symbol>
+<symbol id="m-pawn" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><circle cx="50" cy="32" r="9"/><path d="M43 41C43 49 39 53 37 60H63C61 53 57 49 57 41"/><path d="M33 60H67L71 74H29Z"/></g></symbol>
+<symbol id="m-discs" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2"><ellipse cx="50" cy="62" rx="25" ry="8.5"/><path d="M25 62V50 M75 62V50"/><ellipse cx="50" cy="50" rx="25" ry="8.5"/><path d="M25 50V38 M75 50V38"/><ellipse cx="50" cy="38" rx="25" ry="8.5"/></g></symbol>
+<symbol id="m-tiles" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="24" y="30" width="22" height="40" rx="4"/><rect x="54" y="30" width="22" height="40" rx="4"/></g><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M31 42H39V58"/><path d="M61 42H69M65 42V58"/></g></symbol>
+<symbol id="m-letter" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><rect x="30" y="26" width="40" height="44" rx="6"/><path d="M43 58 L50 38 L57 58 M45.5 51 H54.5"/></g><circle cx="61" cy="62" r="2.6" fill="currentColor"/></symbol>
+<symbol id="m-tri" viewBox="0 0 100 100"><rect x="20" y="24" width="60" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 25V75" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><path d="M24 26 L30 47 L36 26 Z"/><path d="M38 26 L44 47 L50 26 Z" opacity=".5"/><path d="M50 74 L56 53 L62 74 Z" opacity=".5"/><path d="M64 74 L70 53 L76 74 Z"/></g></symbol>
+<symbol id="m-spiral" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="55" cy="61" rx="23" ry="15"/><path d="M76 52 C82 50 86 52 85 58"/><path d="M46 48 C40 40 40 31 44 27"/><circle cx="43" cy="24" r="7.5"/><path d="M36 23 L27 25 L36 28"/><path d="M50 62 C56 58 64 58 70 62"/><path d="M28 80 q7 -4 14 0 M48 80 q7 -4 14 0"/></g><circle cx="41" cy="23" r="1.9" fill="currentColor"/></symbol>
+<symbol id="m-burst" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50 18 C55 19 58 22 57 26 C56 30 52 30 51 32 C58 36 63 42 62 47 C61 53 55 55 53 59 C60 64 64 70 63 74 C62 78 59 81 56 81 L50 81 Z"/><path d="M50 18 C45 19 42 22 43 26 C44 30 48 30 49 32 C42 36 37 42 38 47 C39 53 45 55 47 59 C40 64 36 70 37 74 C38 78 41 81 44 81 L50 81 Z"/></g><ellipse cx="50" cy="82" rx="15" ry="3.5" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="m-spots" viewBox="0 0 100 100"><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="3.2"/><g fill="currentColor"><circle cx="44" cy="40" r="4"/><circle cx="59" cy="45" r="3"/><circle cx="40" cy="57" r="3.4"/><circle cx="58" cy="59" r="4.4"/><circle cx="50" cy="49" r="2.4"/></g></symbol>
+<symbol id="m-sticks" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M24 30L74 72"/><path d="M36 24L72 78"/><path d="M22 54L80 44"/><path d="M26 72L78 30"/></g></symbol>
+<symbol id="c-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 5 H17 L15.7 19 A1 1 0 0 1 14.7 19.9 H9.3 A1 1 0 0 1 8.3 19 Z"/><path d="M7.4 9 H16.6"/></g></symbol>
+<symbol id="c-piece" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="7" r="2.6"/><path d="M9.5 10.2 C9.5 13 8 14 7.5 16 H16.5 C16 14 14.5 13 14.5 10.2"/><path d="M6.5 16 H17.5 L18.7 19.4 H5.3 Z"/></g></symbol>
+<symbol id="c-bubble" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 6 A2 2 0 0 1 6 4 H18 A2 2 0 0 1 20 6 V13 A2 2 0 0 1 18 15 H11 L7 18.4 V15 H6 A2 2 0 0 1 4 13 Z"/></g><g fill="currentColor"><circle cx="9" cy="9.5" r="1.1"/><circle cx="12" cy="9.5" r="1.1"/><circle cx="15" cy="9.5" r="1.1"/></g></symbol>
+<symbol id="c-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4.5" y="7.5" width="15" height="11.5" rx="1.5"/><path d="M4.5 11 H19.5"/><path d="M12 7.5 V19"/></g></symbol>
+</svg>`;
 
 // Génère une FAQ à partir des données du jeu (répond aux vraies recherches Google
 // « combien de joueurs / quel matériel / combien de temps… » + données structurées).
@@ -189,25 +250,32 @@ function renderGamePage(game, { settings = {}, otherGames = [] } = {}) {
 ${headTags(game, settings)}
 </head>
 <body class="felt-bg min-h-screen text-cream font-sans">
+  ${MOTIF_DEFS}
   <header class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-    <a href="/" class="flex items-center gap-2 group">
-      <span class="text-2xl leading-none">🃏</span>
-      <span class="font-display font-extrabold text-lg">Ludo<span class="text-gold">rules</span></span>
+    <a href="/" class="flex items-center gap-2.5 group">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <g class="ca"><rect x="12" y="15" width="26" height="36" rx="4.4" fill="#f5f1e6"/></g>
+        <g class="cb"><rect x="26" y="15" width="26" height="36" rx="4.4" fill="#f4c145"/><text x="39" y="40" font-size="21" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" fill="#e23b45">&#9829;</text></g>
+      </svg>
+      <span class="font-sans font-bold text-lg">Ludo<span class="text-gold">rules</span></span>
     </a>
     <a href="/" class="text-sm text-cream/70 hover:text-gold transition inline-flex items-center gap-1">← Tous les jeux</a>
   </header>
 
   <main class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
-    <nav class="text-xs text-cream/50 mb-4"><a href="/" class="hover:text-cream">Accueil</a> <span class="opacity-50">›</span> <span class="text-cream/70">${esc(game.title)}</span></nav>
+    <nav class="text-xs text-cream/50 mb-4 mt-1"><a href="/" class="hover:text-cream">Accueil</a> <span class="opacity-50">›</span> <span class="text-cream/70">${esc(game.title)}</span></nav>
 
-    <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-tight tracking-tight">${emoji}${esc(game.title)}</h1>
-    ${game.tagline ? `<p class="mt-3 text-lg text-cream/75">${esc(game.tagline)}</p>` : ''}
-
-    <div class="mt-5 flex flex-wrap gap-2">
-      ${chip('👥', game.playersLabel || game.players)}
-      ${chip('⏱️', TIME_FR[game.time] || game.time)}
-      ${chip(mat.icon, mat.label)}
-      ${chip(mood[0], mood[1])}
+    <div class="gp-hero bg-gradient-to-br ${esc(game.color || 'from-felt-light to-felt-deep')} rounded-3xl p-6 sm:p-9">
+      <span class="gc-scrim"></span>
+      <svg class="gc-motif"><use href="#${motifId(game)}"/></svg>
+      <h1 class="font-display text-4xl sm:text-6xl leading-[0.92] tracking-tight uppercase">${esc(game.title)}</h1>
+      ${game.tagline ? `<p class="mt-3 text-lg text-white/85">${esc(game.tagline)}</p>` : ''}
+      <div class="mt-5 flex flex-wrap gap-2">
+        ${chip('👥', game.playersLabel || game.players)}
+        ${chip('⏱️', TIME_FR[game.time] || game.time)}
+        ${chip(mat.icon, mat.label)}
+        ${chip(mood[0], mood[1])}
+      </div>
     </div>
 
     ${adNote}
