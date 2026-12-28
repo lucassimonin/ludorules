@@ -558,7 +558,7 @@
       'moodlbl.strategie': 'Stratégie', 'moodlbl.ambiance': 'Fun', 'moodlbl.enfants': 'Enfants', 'moodlbl.soiree': 'Soirée', 'moodlbl.alcool': 'Apéro', 'moodlbl.solitaire': 'Solo',
       'time.all': 'Toutes', 'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 joueurs', 'players.34': '3-4 joueurs', 'players.5': '5 et +',
-      'fplayers.1': 'Solo', 'fplayers.2': '2 joueurs', 'fplayers.3-4': '3-4', 'fplayers.5+': '5 et +',
+      'fplayers.1': 'Solo', 'fplayers.2': '2', 'fplayers.3-4': '3-4', 'fplayers.5+': '5+',
       'deck.32': '32 cartes', 'deck.52': '52 cartes', 'deck.tarot': 'Tarot', 'deck.autre': 'Autre / spécial',
       'matlbl.aucun': 'Sans matériel', 'matlbl.gobelets': 'Gobelets', 'matlbl.autre': 'Accessoires', 'matlbl.cartes': 'Cartes', 'matlbl.edite': 'Jeu édité',
       'modal.material': 'Matériel nécessaire', 'modal.objective': 'Objectif du jeu', 'modal.rules': 'Règles pas à pas', 'modal.tips': 'Astuces & stratégie',
@@ -608,7 +608,7 @@
       'moodlbl.strategie': 'Strategy', 'moodlbl.ambiance': 'Fun', 'moodlbl.enfants': 'Kids', 'moodlbl.soiree': 'Party', 'moodlbl.alcool': 'Drinks', 'moodlbl.solitaire': 'Solo',
       'time.all': 'Any', 'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 players', 'players.34': '3-4 players', 'players.5': '5 and +',
-      'fplayers.1': 'Solo', 'fplayers.2': '2 players', 'fplayers.3-4': '3-4', 'fplayers.5+': '5 and +',
+      'fplayers.1': 'Solo', 'fplayers.2': '2', 'fplayers.3-4': '3-4', 'fplayers.5+': '5+',
       'deck.32': '32-card deck', 'deck.52': '52-card deck', 'deck.tarot': 'Tarot', 'deck.autre': 'Other / special',
       'matlbl.aucun': 'No equipment', 'matlbl.gobelets': 'Cups', 'matlbl.autre': 'Props', 'matlbl.cartes': 'Cards', 'matlbl.edite': 'Boxed game',
       'modal.material': 'What you need', 'modal.objective': 'Goal of the game', 'modal.rules': 'Step-by-step rules', 'modal.tips': 'Tips & strategy',
@@ -658,7 +658,7 @@
       'moodlbl.strategie': 'Estrategia', 'moodlbl.ambiance': 'Diversión', 'moodlbl.enfants': 'Niños', 'moodlbl.soiree': 'Fiesta', 'moodlbl.alcool': 'Aperitivo', 'moodlbl.solitaire': 'Solo',
       'time.all': 'Todas', 'time.court': '< 15 min', 'time.moyen': '15-30 min', 'time.long': '45 min +',
       'players.solo': 'Solo', 'players.2': '2 jugadores', 'players.34': '3-4 jugadores', 'players.5': '5 y más',
-      'fplayers.1': 'Solo', 'fplayers.2': '2 jugadores', 'fplayers.3-4': '3-4', 'fplayers.5+': '5 y más',
+      'fplayers.1': 'Solo', 'fplayers.2': '2', 'fplayers.3-4': '3-4', 'fplayers.5+': '5+',
       'deck.32': '32 cartas', 'deck.52': '52 cartas', 'deck.tarot': 'Tarot', 'deck.autre': 'Otro / especial',
       'matlbl.aucun': 'Sin material', 'matlbl.gobelets': 'Vasos', 'matlbl.autre': 'Accesorios', 'matlbl.cartes': 'Cartas', 'matlbl.edite': 'Juego de caja',
       'modal.material': 'Material necesario', 'modal.objective': 'Objetivo del juego', 'modal.rules': 'Reglas paso a paso', 'modal.tips': 'Consejos y estrategia',
@@ -924,22 +924,22 @@
   const TIME_STEPS = [null, 'court', 'moyen', 'long'];
   function renderTimeSlider(container, group) {
     const idx = Math.max(0, TIME_STEPS.indexOf(state.time || null));
+    const ticks = [t('time.all'), '&lt; 15', '15-30', '45+'];
     const wrap = document.createElement('div');
     wrap.innerHTML = `
       <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-cream/60 mb-2">
         <i data-lucide="${group.icon}" class="w-3.5 h-3.5"></i> ${t('filter.time')}
-        <span data-time-label class="ml-auto normal-case font-normal text-gold">${idx === 0 ? t('time.all') : t('time.' + TIME_STEPS[idx])}</span>
       </div>
       <input type="range" min="0" max="3" step="1" value="${idx}" data-time-range class="ludo-range w-full" aria-label="${t('filter.time')}">
-      <div class="flex justify-between text-[10px] text-cream/45 mt-1 px-0.5">
-        <span>${t('time.all')}</span><span>&lt; 15</span><span>15-30</span><span>45+</span>
+      <div class="flex justify-between text-[10px] mt-1.5 px-0.5" data-time-ticks>
+        ${ticks.map((x, i) => `<span class="${i === idx ? 'text-gold font-semibold' : 'text-cream/45'}">${x}</span>`).join('')}
       </div>`;
     const range = wrap.querySelector('[data-time-range]');
-    const lbl = wrap.querySelector('[data-time-label]');
+    const tickEls = wrap.querySelector('[data-time-ticks]').children;
     range.addEventListener('input', () => {
       const i = +range.value;
       state.time = TIME_STEPS[i];
-      lbl.textContent = i === 0 ? t('time.all') : t('time.' + TIME_STEPS[i]);
+      [...tickEls].forEach((s, j) => { s.className = j === i ? 'text-gold font-semibold' : 'text-cream/45'; });
       renderGrid();
     });
     container.appendChild(wrap);
