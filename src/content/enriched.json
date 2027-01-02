@@ -1,0 +1,31 @@
+[
+  {
+    "id": "loup-garou",
+    "v": 1,
+    "objective": "Deux camps s'affrontent en secret. Les Loups-Garous veulent dévorer le village ; le camp du Village veut démasquer et éliminer tous les Loups. Chaque joueur reçoit un rôle caché : tout repose sur le bluff, la déduction et le débat.",
+    "material": "Un jeu de cartes de rôles (Les Loups-Garous de Thiercelieux, ou de simples cartes attribuées en secret) et un meneur de jeu : il ne joue pas, connaît tous les rôles et anime la partie. Se joue de 8 à 18 joueurs.",
+    "setup": [
+      "Désignez un meneur de jeu. Il ne reçoit pas de rôle : il orchestre les nuits et les jours et connaît l'identité de tous.",
+      "Choisissez le nombre de Loups-Garous selon les joueurs — environ 1 Loup pour 4 : 8 à 11 joueurs → 2 Loups, 12 à 15 → 3 Loups, 16 à 18 → 4 Loups. Tous les autres sont du camp du Village.",
+      "Ajoutez des rôles spéciaux pour pimenter la partie : la Voyante (quasi indispensable), puis au choix la Sorcière, le Chasseur, Cupidon, la Petite Fille, le Voleur… Complétez avec de simples Villageois.",
+      "Le meneur distribue une carte-rôle face cachée à chacun. On regarde la sienne en secret et on ne la montre à personne.",
+      "Installez-vous en cercle pour vous voir. Vous pouvez faire élire un Capitaine : sa voix compte double et il tranche les égalités au vote."
+    ],
+    "rules": [
+      "La partie alterne des phases de NUIT et de JOUR, jusqu'à ce qu'un camp l'emporte.",
+      "NUIT — Le meneur annonce « le village s'endort » : tout le monde ferme les yeux. Il réveille ensuite les rôles un par un, en silence.",
+      "Les Loups-Garous se réveillent, se reconnaissent et désignent ensemble, du doigt, un joueur à dévorer. Puis ils se rendorment.",
+      "La Voyante se réveille et désigne un joueur : le meneur lui montre discrètement sa carte. Elle sait désormais si c'est un Loup ou non — mais doit rester discrète le jour venu.",
+      "La Sorcière (si elle est en jeu) découvre la victime des Loups. Elle a deux potions, utilisables une seule fois chacune dans la partie : une potion de vie pour sauver la victime, une potion de mort pour éliminer quelqu'un.",
+      "Autres rôles de nuit selon la composition : la 1re nuit, Cupidon désigne deux Amoureux ; le Voleur peut échanger sa carte, etc.",
+      "JOUR — Le meneur annonce « le village se réveille » et révèle qui a été dévoré pendant la nuit. La victime est éliminée : elle retourne sa carte et ne parle plus.",
+      "Le village débat : on s'accuse, on se défend, on cherche à confondre les Loups. C'est le cœur du jeu.",
+      "Au signal, tout le monde vote en désignant du doigt un joueur. Le plus désigné est éliminé et révèle sa carte (le Capitaine départage les égalités).",
+      "Pouvoirs déclenchés par la mort : le Chasseur, en mourant, tire une dernière balle et élimine aussitôt le joueur de son choix ; si un Amoureux meurt, l'autre meurt de chagrin dans la foulée.",
+      "On enchaîne : une nouvelle nuit, un nouveau jour… jusqu'à la victoire d'un camp.",
+      "VICTOIRE — Le Village gagne dès que le dernier Loup est éliminé. Les Loups gagnent dès qu'ils sont aussi nombreux que les autres joueurs restants (le village ne peut plus les mettre en minorité)."
+    ],
+    "tips": "Côté Loup : tenez un discours cohérent, ne vous défendez pas trop vite et apprenez à accuser un innocent avec aplomb. Côté Village : méfiez-vous de ceux qui parlent trop… comme de ceux qui se taisent, et ne grillez pas la Voyante trop tôt. Et un bon meneur, qui raconte chaque nuit comme une histoire, fait toute la différence.",
+    "diagram": "<svg viewBox=\"0 0 560 182\" width=\"100%\" style=\"height:auto;max-width:520px;margin:0 auto;display:block\" role=\"img\" aria-label=\"Le tour de jeu : une nuit puis un jour, en boucle\">\n<style>\n.lgc{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.14);stroke-width:1.5}\n.lgt{fill:#f5f1e6;font-family:'Space Grotesk',system-ui,sans-serif}\n.lgh{fill:#f4c145;font-family:'Anton',Impact,sans-serif;letter-spacing:.04em}\n.lgi{fill:none;stroke:#f4c145;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}\n.lga{fill:none;stroke:rgba(245,241,230,.5);stroke-width:2.4}\n.lgah{fill:rgba(245,241,230,.5)}\n</style>\n<rect class=\"lgc\" x=\"14\" y=\"34\" width=\"238\" height=\"122\" rx=\"16\"/>\n<path class=\"lgi\" d=\"M49 66a21 21 0 1 0 19 29 16 16 0 0 1-19-29z\"/>\n<text class=\"lgh\" x=\"86\" y=\"86\" font-size=\"27\">NUIT</text>\n<text class=\"lgt\" x=\"30\" y=\"117\" font-size=\"13.5\">Les Loups dévorent une victime</text>\n<text class=\"lgt\" x=\"30\" y=\"136\" font-size=\"13.5\">· la Voyante observe</text>\n<rect class=\"lgc\" x=\"308\" y=\"34\" width=\"238\" height=\"122\" rx=\"16\"/>\n<g class=\"lgi\"><circle cx=\"345\" cy=\"80\" r=\"11\"/><path d=\"M345 58v-7M345 109v7M323 80h-7M367 80h7M330 65l-5-5M360 95l5 5M360 65l5-5M330 95l-5 5\"/></g>\n<text class=\"lgh\" x=\"382\" y=\"86\" font-size=\"27\">JOUR</text>\n<text class=\"lgt\" x=\"324\" y=\"117\" font-size=\"13.5\">Le village débat,</text>\n<text class=\"lgt\" x=\"324\" y=\"136\" font-size=\"13.5\">puis vote un suspect</text>\n<path class=\"lga\" d=\"M258 72h40\"/><path class=\"lgah\" d=\"M298 67l12 5-12 5z\"/>\n<path class=\"lga\" d=\"M302 120h-40\"/><path class=\"lgah\" d=\"M262 115l-12 5 12 5z\"/>\n<text class=\"lgt\" x=\"278\" y=\"60\" font-size=\"11\" text-anchor=\"middle\" opacity=\".7\">au réveil</text>\n<text class=\"lgt\" x=\"282\" y=\"141\" font-size=\"11\" text-anchor=\"middle\" opacity=\".7\">la nuit</text>\n</svg>"
+  }
+]

@@ -10,6 +10,7 @@ const games = require('./games');
 const settings = require('./settings');
 const legal = require('./legal');
 const gamepage = require('./gamepage');
+require('./content-sync'); // applique le contenu enrichi au démarrage (idempotent)
 
 const app = express();
 app.disable('x-powered-by');

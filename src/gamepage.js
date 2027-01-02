@@ -242,6 +242,14 @@ function renderGamePage(game, { settings = {}, otherGames = [] } = {}) {
   const rulesHtml = rules.length
     ? `<ol class="mt-3 space-y-3">${rules.map((r, i) => `<li class="flex gap-3"><span class="flex-none w-7 h-7 rounded-lg bg-gold text-felt-deep font-display font-extrabold grid place-items-center">${i + 1}</span><span class="text-cream/90 leading-relaxed pt-0.5">${esc(r)}</span></li>`).join('')}</ol>`
     : '';
+  const setup = Array.isArray(game.setup) ? game.setup : [];
+  const setupHtml = setup.length
+    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🧩 Mise en place</h2><ul class="mt-3 space-y-2.5">${setup.map((s) => `<li class="flex gap-3"><span class="flex-none mt-[0.55rem] w-1.5 h-1.5 rounded-full bg-gold"></span><span class="text-cream/90 leading-relaxed">${esc(s)}</span></li>`).join('')}</ul></section>`
+    : '';
+  // Schéma maison (SVG rédigé dans le contenu enrichi, source de confiance) : injecté tel quel.
+  const diagramHtml = game.diagram
+    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🔁 Le tour de jeu</h2><div class="glass rounded-2xl p-4 sm:p-5 mt-3">${game.diagram}</div></section>`
+    : '';
   const tips = game.tips
     ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold text-gold flex items-center gap-2">💡 Astuces</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.tips)}</p></section>`
     : '';
@@ -291,6 +299,10 @@ ${headTags(game, settings)}
     ${game.objective ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🎯 Objectif</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.objective)}</p></section>` : ''}
 
     ${game.material ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🎴 Matériel</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.material)}</p></section>` : ''}
+
+    ${setupHtml}
+
+    ${diagramHtml}
 
     ${rulesHtml ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">📜 Règles du jeu</h2>${rulesHtml}</section>` : ''}
 
