@@ -20,7 +20,7 @@ const { db } = require('./db');
 const FILE = path.join(__dirname, 'content', 'enriched.json');
 // Champs rédactionnels écrasés par le contenu enrichi (les autres — couleur,
 // emoji, humeur, durée, type… — ne sont jamais touchés).
-const FIELDS = ['objective', 'material', 'setup', 'rules', 'tips', 'diagram'];
+const FIELDS = ['objective', 'material', 'setup', 'rules', 'variants', 'tips', 'diagram'];
 
 function sync() {
   let entries;

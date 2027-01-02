@@ -250,6 +250,18 @@ function renderGamePage(game, { settings = {}, otherGames = [] } = {}) {
   const diagramHtml = game.diagram
     ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🔁 Le tour de jeu</h2><div class="glass rounded-2xl p-4 sm:p-5 mt-3">${game.diagram}</div></section>`
     : '';
+  const variants = Array.isArray(game.variants) ? game.variants : [];
+  const variantItem = (v) => {
+    const s = String(v);
+    const i = s.indexOf(' — ');
+    const body = i > 0
+      ? `<strong class="text-cream">${esc(s.slice(0, i))}</strong>${esc(s.slice(i))}`
+      : esc(s);
+    return `<li class="flex gap-3"><span class="flex-none mt-[0.55rem] w-1.5 h-1.5 rounded-full bg-gold"></span><span class="text-cream/90 leading-relaxed">${body}</span></li>`;
+  };
+  const variantsHtml = variants.length
+    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🔀 Variantes & règles maison</h2><ul class="mt-3 space-y-2.5">${variants.map(variantItem).join('')}</ul></section>`
+    : '';
   const tips = game.tips
     ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold text-gold flex items-center gap-2">💡 Astuces</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.tips)}</p></section>`
     : '';
@@ -305,6 +317,8 @@ ${headTags(game, settings)}
     ${diagramHtml}
 
     ${rulesHtml ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">📜 Règles du jeu</h2>${rulesHtml}</section>` : ''}
+
+    ${variantsHtml}
 
     ${tips}
 
