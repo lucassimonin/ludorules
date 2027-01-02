@@ -19,8 +19,13 @@ un **schéma positionnel** sur un maximum de fiches, et une section **Variantes 
 3. Je rédige, je prévisualise, je déploie. Puis vague suivante.
 
 ## À faire côté infra
-- [ ] Ajouter un champ `variants[]` au contenu enrichi + le rendre sur la page
+- [x] Ajouter un champ `variants[]` au contenu enrichi + le rendre sur la page
       (section « 🔀 Variantes & règles maison »), dans `src/gamepage.js`.
+- [x] **Emojis → icônes maison sur la PAGE DE JEU** (`src/gamepage.js`) : titres de sections (cible,
+      cartes, puzzle, cycle, parchemin, shuffle, ampoule, FAQ, dés), puces hero (joueurs, horloge,
+      matériel en icônes maison), cartes « autres jeux » (motif maison par jeu), footer. ✅
+- [ ] **Emojis → icônes maison sur l'ACCUEIL** (`public/index.html`) : reste à passer les emojis
+      système éventuels de la SPA en icônes maison (réutiliser la même biblio de symboles).
 - [ ] (Plus tard) Reporter Mise en place / Variantes dans la modale de l'accueil (`public/index.html`).
 
 ## Tâche transversale
@@ -35,11 +40,14 @@ un **schéma positionnel** sur un maximum de fiches, et une section **Variantes 
 - [x] **Skyjo** — schéma grille 3×4 + pioche/défausse.
 - [x] **Backgammon** — schéma plateau en position de départ.
 
-### Vague 2 — grands jeux de cartes classiques (EN COURS : propositions à valider)
-- [ ] Belote · [ ] Tarot · [ ] Président · [ ] Rami · [ ] Dame de Pique
+### Vague 2 — grands jeux de cartes classiques ✅ FAIT
+- [x] Belote · [x] Tarot · [x] Président · [x] Rami · [x] Dame de Pique (règles complètes + variantes + schémas)
+
+### Vague 3 — jeux de cartes populaires ✅ FAIT
+- [x] Coinche · [x] Manille · [x] Barbu · [x] Bataille · [x] Pouilleux · [x] Uno (règles complètes + variantes + schémas)
 
 ### Vagues suivantes (à planifier)
-- [ ] Autres jeux de cartes (coinche, manille, barbu, crapette, bataille, scopa, 8 américain…)
+- [ ] Autres jeux de cartes (crapette, scopa, huit-américain, menteur, blackjack, poker, bridge, bataille-corse, nain-jaune…)
 - [ ] Jeux de société édités (Monopoly, Cluedo, Scrabble, Rummikub, Dobble, Jungle Speed…)
 - [ ] Jeux de dés (Yam, 421, Perudo, Cochon qui rit…)
 - [ ] Jeux d'ambiance / apéro (les plus maigres, ~60-80 fiches à 4 étapes)

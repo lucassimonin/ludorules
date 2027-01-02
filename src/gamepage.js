@@ -128,6 +128,9 @@ function headTags(game, settings) {
   .gp-hero .gc-motif{position:absolute;right:-14px;bottom:-26px;width:190px;height:190px;color:#fff;opacity:.2;z-index:0;overflow:visible}
   .gp-hero>*{position:relative;z-index:1}
   .gp-hero h1{text-shadow:0 2px 14px rgba(0,0,0,.34)}
+  .h-icn{width:24px;height:24px;flex:none;color:#f4c145}
+  .c-icn{width:15px;height:15px;flex:none}
+  .f-icn{width:17px;height:17px;display:inline-block;vertical-align:-3px;opacity:.8}
 </style>`;
 }
 
@@ -146,21 +149,24 @@ const MOOD_FR = {
 // Icône maison par humeur (soiree fusionnée dans Fun).
 const MOOD_ICON = { strategie: 'mood-strat', ambiance: 'mood-fun', enfants: 'mood-kids', soiree: 'mood-fun', alcool: 'mood-drinks', solitaire: 'mood-solo' };
 function moodIco(v) { return `<svg width="15" height="15" style="display:inline-block;vertical-align:-2px" aria-hidden="true"><use href="#${MOOD_ICON[v] || 'mood-fun'}"/></svg>`; }
+// Icône de titre de section (maison, dorée) et icône de puce (maison, taille chip).
+function hic(id) { return `<svg class="h-icn" aria-hidden="true"><use href="#${id}"/></svg>`; }
+function cic(id) { return `<svg class="c-icn" aria-hidden="true"><use href="#${id}"/></svg>`; }
 const DECK_FR = { '32': '32 cartes', '52': '52 cartes', tarot: 'Tarot', autre: 'Autre / spécial' };
 const MATLBL_FR = { aucun: 'Sans matériel', gobelets: 'Gobelets', autre: 'Accessoires', cartes: 'Cartes', edite: 'Jeu édité' };
 
 // Libellé court + icône du matériel principal (équivalent SSR de matInfo côté accueil).
 function matShort(g) {
-  if (g.type === 'des') return { icon: '🎲', label: g.dice || MATLBL_FR.cartes };
-  if (g.type === 'edite') return { icon: '📦', label: MATLBL_FR.edite };
-  if (g.type === 'aucun') return { icon: '🗣️', label: g.gear || MATLBL_FR.aucun };
+  if (g.type === 'des') return { iconId: 'm-dice', label: g.dice || MATLBL_FR.cartes };
+  if (g.type === 'edite') return { iconId: 'c-box', label: MATLBL_FR.edite };
+  if (g.type === 'aucun') return { iconId: 'c-bubble', label: g.gear || MATLBL_FR.aucun };
   if (g.type === 'autre') {
     const gear = g.gear || '';
-    if (gear.startsWith('🗣️')) return { icon: '🗣️', label: gear || MATLBL_FR.aucun };
-    if (gear.startsWith('🥤')) return { icon: '🥤', label: gear || MATLBL_FR.gobelets };
-    return { icon: '🎉', label: gear || MATLBL_FR.autre };
+    if (gear.startsWith('🗣️')) return { iconId: 'c-bubble', label: gear || MATLBL_FR.aucun };
+    if (gear.startsWith('🥤')) return { iconId: 'c-cup', label: gear || MATLBL_FR.gobelets };
+    return { iconId: 'c-piece', label: gear || MATLBL_FR.autre };
   }
-  return { icon: '🃏', label: DECK_FR[g.deck] || MATLBL_FR.cartes };
+  return { iconId: 'm-cards', label: DECK_FR[g.deck] || MATLBL_FR.cartes };
 }
 
 // Motif maison (illustration dessinée) : signature par jeu si connue, sinon par matériel.
@@ -214,6 +220,15 @@ const MOTIF_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hid
 <symbol id="mood-kids" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3c3 0 5 2.4 5 5.5 0 3.6-3 6.5-5 6.5s-5-2.9-5-6.5C7 5.4 9 3 12 3Z"/><path d="M12 15v2.2"/><path d="M10.5 20.2c.6-1 2.4-1 3 0"/></g></symbol>
 <symbol id="mood-drinks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4.6 5.5h14.8L12 13z"/><path d="M12 13v5.4"/><path d="M8.4 18.4h7.2"/></g><circle cx="15" cy="8.6" r="1" fill="currentColor"/></symbol>
 <symbol id="mood-solo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.6 19a6.4 6.4 0 0 1 12.8 0"/></g></symbol>
+<symbol id="ico-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.3"/><circle cx="12" cy="12" r="3.6"/></g><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+<symbol id="ico-puzzle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9.4 5.2a2 2 0 0 1 4 0c0 1-.7 1.3-.2 1.8.3.3 1 .2 2 .2H17a1 1 0 0 1 1 1v1.6c0 1 0 1.7.2 2 .5.5.8-.2 1.8-.2a2 2 0 0 1 0 4c-1 0-1.3-.7-1.8-.2-.2.3-.2 1-.2 2V19a1 1 0 0 1-1 1h-2.2c-1 0-1.7 0-2-.2-.5-.5.2-.8.2-1.8a2 2 0 0 0-4 0c0 1 .7 1.3.2 1.8-.3.2-1 .2-2 .2H7a1 1 0 0 1-1-1v-2.2c0-1 0-1.7-.2-2-.5-.5-.8.2-1.8.2a2 2 0 0 1 0-4c1 0 1.3.7 1.8.2.2-.3.2-1 .2-2V8.2a1 1 0 0 1 1-1h1.6c1 0 1.7 0 2-.2.5-.5-.2-.8-.2-1.8z"/></symbol>
+<symbol id="ico-cycle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11a7.5 7.5 0 0 1 12.7-4.2L20 9"/><path d="M20 4v5h-5"/><path d="M19.5 13a7.5 7.5 0 0 1-12.7 4.2L4 15"/><path d="M4 20v-5h5"/></g></symbol>
+<symbol id="ico-scroll" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 3.5h8l4.5 4.5V20a.5.5 0 0 1-.5.5H6.5z"/><path d="M14.5 3.5V8H19"/><path d="M9 12.5h6M9 16h6"/></g></symbol>
+<symbol id="ico-shuffle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3.2l9.6 10H20"/><path d="M4 17h3.2L16.8 7H20"/><path d="M17 4.2 20.2 7 17 9.8"/><path d="M17 14.2 20.2 17 17 19.8"/></g></symbol>
+<symbol id="ico-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 18h5.6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 1 3.9 10.6c-.7.6-1 1.2-1.1 2H9.2c-.1-.8-.4-1.4-1.1-2A6 6 0 0 1 12 3z"/></g></symbol>
+<symbol id="ico-faq" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 0 1 5.3 1.1c0 1.8-2.6 2.1-2.6 3.5"/></g><circle cx="12" cy="17" r="1.2" fill="currentColor"/></symbol>
+<symbol id="ico-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.6 19a5.4 5.4 0 0 1 10.8 0"/><path d="M16 5.3a3.2 3.2 0 0 1 0 5.4"/><path d="M17.4 13.6A5.4 5.4 0 0 1 20.4 19"/></g></symbol>
+<symbol id="ico-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></g></symbol>
 </svg>`;
 
 // Génère une FAQ à partir des données du jeu (répond aux vraies recherches Google
@@ -237,18 +252,18 @@ function renderGamePage(game, { settings = {}, otherGames = [] } = {}) {
   const rules = Array.isArray(game.rules) ? game.rules : [];
   const faq = buildFaq(game);
   const faqHtml = faq.length
-    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">❓ Questions fréquentes</h2><div class="mt-3 space-y-3">${faq.map((f) => `<div class="glass rounded-xl p-4"><p class="font-semibold text-cream">${esc(f.q)}</p><p class="text-cream/80 mt-1 leading-relaxed">${esc(f.a)}</p></div>`).join('')}</div></section>`
+    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">${hic('ico-faq')} Questions fréquentes</h2><div class="mt-3 space-y-3">${faq.map((f) => `<div class="glass rounded-xl p-4"><p class="font-semibold text-cream">${esc(f.q)}</p><p class="text-cream/80 mt-1 leading-relaxed">${esc(f.a)}</p></div>`).join('')}</div></section>`
     : '';
   const rulesHtml = rules.length
     ? `<ol class="mt-3 space-y-3">${rules.map((r, i) => `<li class="flex gap-3"><span class="flex-none w-7 h-7 rounded-lg bg-gold text-felt-deep font-display font-extrabold grid place-items-center">${i + 1}</span><span class="text-cream/90 leading-relaxed pt-0.5">${esc(r)}</span></li>`).join('')}</ol>`
     : '';
   const setup = Array.isArray(game.setup) ? game.setup : [];
   const setupHtml = setup.length
-    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🧩 Mise en place</h2><ul class="mt-3 space-y-2.5">${setup.map((s) => `<li class="flex gap-3"><span class="flex-none mt-[0.55rem] w-1.5 h-1.5 rounded-full bg-gold"></span><span class="text-cream/90 leading-relaxed">${esc(s)}</span></li>`).join('')}</ul></section>`
+    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">${hic('ico-puzzle')} Mise en place</h2><ul class="mt-3 space-y-2.5">${setup.map((s) => `<li class="flex gap-3"><span class="flex-none mt-[0.55rem] w-1.5 h-1.5 rounded-full bg-gold"></span><span class="text-cream/90 leading-relaxed">${esc(s)}</span></li>`).join('')}</ul></section>`
     : '';
   // Schéma maison (SVG rédigé dans le contenu enrichi, source de confiance) : injecté tel quel.
   const diagramHtml = game.diagram
-    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🔁 Le tour de jeu</h2><div class="glass rounded-2xl p-4 sm:p-5 mt-3">${game.diagram}</div></section>`
+    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">${hic('ico-cycle')} Le tour de jeu</h2><div class="glass rounded-2xl p-4 sm:p-5 mt-3">${game.diagram}</div></section>`
     : '';
   const variants = Array.isArray(game.variants) ? game.variants : [];
   const variantItem = (v) => {
@@ -260,14 +275,14 @@ function renderGamePage(game, { settings = {}, otherGames = [] } = {}) {
     return `<li class="flex gap-3"><span class="flex-none mt-[0.55rem] w-1.5 h-1.5 rounded-full bg-gold"></span><span class="text-cream/90 leading-relaxed">${body}</span></li>`;
   };
   const variantsHtml = variants.length
-    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🔀 Variantes & règles maison</h2><ul class="mt-3 space-y-2.5">${variants.map(variantItem).join('')}</ul></section>`
+    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">${hic('ico-shuffle')} Variantes & règles maison</h2><ul class="mt-3 space-y-2.5">${variants.map(variantItem).join('')}</ul></section>`
     : '';
   const tips = game.tips
-    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold text-gold flex items-center gap-2">💡 Astuces</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.tips)}</p></section>`
+    ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold text-gold flex items-center gap-2">${hic('ico-bulb')} Astuces</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.tips)}</p></section>`
     : '';
 
   const others = (otherGames || []).slice(0, 6).map((g) =>
-    `<a href="/jeux/${esc(g.id)}" class="glass rounded-xl px-4 py-3 hover:border-gold/40 transition flex items-center gap-2 text-cream/90"><span>${g.emoji ? esc(g.emoji) : '🎴'}</span><span class="font-semibold">${esc(g.title)}</span></a>`
+    `<a href="/jeux/${esc(g.id)}" class="glass rounded-xl px-4 py-3 hover:border-gold/40 transition flex items-center gap-2 text-cream/90"><svg class="h-icn" style="width:22px;height:22px" aria-hidden="true"><use href="#${motifId(g)}"/></svg><span class="font-semibold">${esc(g.title)}</span></a>`
   ).join('');
 
   const adNote = (settings && settings.adsEnabled) ? '<div class="my-8 min-h-[1px]"></div>' : '';
@@ -299,24 +314,24 @@ ${headTags(game, settings)}
       <h1 class="font-display text-4xl sm:text-6xl leading-[0.92] tracking-tight uppercase">${esc(game.title)}</h1>
       ${game.tagline ? `<p class="mt-3 text-lg text-white/85">${esc(game.tagline)}</p>` : ''}
       <div class="mt-5 flex flex-wrap gap-2">
-        ${chip('👥', game.playersLabel || game.players)}
-        ${chip('⏱️', TIME_FR[game.time] || game.time)}
-        ${chip(mat.icon, mat.label)}
+        ${chip(cic('ico-users'), game.playersLabel || game.players)}
+        ${chip(cic('ico-clock'), TIME_FR[game.time] || game.time)}
+        ${chip(cic(mat.iconId), mat.label)}
         ${chip(moodIco(game.mood), mood[1])}
       </div>
     </div>
 
     ${adNote}
 
-    ${game.objective ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🎯 Objectif</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.objective)}</p></section>` : ''}
+    ${game.objective ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">${hic('ico-target')} Objectif</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.objective)}</p></section>` : ''}
 
-    ${game.material ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">🎴 Matériel</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.material)}</p></section>` : ''}
+    ${game.material ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">${hic('m-cards')} Matériel</h2><p class="mt-2 text-cream/85 leading-relaxed">${esc(game.material)}</p></section>` : ''}
 
     ${setupHtml}
 
     ${diagramHtml}
 
-    ${rulesHtml ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">📜 Règles du jeu</h2>${rulesHtml}</section>` : ''}
+    ${rulesHtml ? `<section class="mt-8"><h2 class="font-display text-2xl font-bold flex items-center gap-2">${hic('ico-scroll')} Règles du jeu</h2>${rulesHtml}</section>` : ''}
 
     ${variantsHtml}
 
@@ -324,7 +339,7 @@ ${headTags(game, settings)}
 
     ${faqHtml}
 
-    ${others ? `<section class="mt-12 pt-8 border-t border-white/10"><h2 class="font-display text-xl font-bold mb-4">🎲 D'autres jeux à découvrir</h2><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${others}</div></section>` : ''}
+    ${others ? `<section class="mt-12 pt-8 border-t border-white/10"><h2 class="font-display text-xl font-bold mb-4 flex items-center gap-2">${hic('m-dice')} D'autres jeux à découvrir</h2><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${others}</div></section>` : ''}
 
     <div class="mt-10">
       <a href="/" class="inline-flex items-center gap-2 bg-gold text-felt-deep font-semibold text-sm px-5 py-2.5 rounded-full hover:brightness-105">← Voir tout le catalogue de jeux</a>
@@ -332,7 +347,7 @@ ${headTags(game, settings)}
   </main>
 
   <footer class="max-w-3xl mx-auto px-4 sm:px-6 py-10 border-t border-white/10 text-center text-cream/50 text-sm">
-    <p class="font-display text-cream/70 text-base mb-1">Ludorules 🃏🎲</p>
+    <p class="font-display text-cream/70 text-base mb-1 flex items-center justify-center gap-1.5">Ludorules <svg class="f-icn"><use href="#m-cards"/></svg><svg class="f-icn"><use href="#m-dice"/></svg></p>
     <nav class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
       <a href="/mentions-legales.html" class="hover:text-gold transition">Mentions légales</a>
       <span class="opacity-40">·</span>
